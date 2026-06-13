@@ -1,0 +1,8 @@
+{
+  "name": "Remix: 예비교사 생활지도 시뮬레이터",
+  "description": "교육부 고시 및 법적 해설을 기반으로 한 교실 내 문제 학생 상황 극복 및 예비교사 생활지도 시뮬레이션 게임입니다.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
