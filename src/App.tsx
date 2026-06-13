@@ -98,7 +98,6 @@ export default function App() {
   const playSituationVideo = (scenario: Scenario) => {
     setIsPlayingVideo(true);
     setIsVideoFinished(false);
-    setTypedText("");
     setIsHintOpened(false);
     setSelectedOption(null);
 
@@ -109,8 +108,11 @@ export default function App() {
       playClickSound();
     }
 
-    let i = 0;
     const txt = scenario.scenarioText;
+    // Show first character immediately so it is never blank or missing
+    setTypedText(txt.substring(0, 1) || "");
+
+    let i = 1;
     if (typingTimerRef.current) clearInterval(typingTimerRef.current);
     
     typingTimerRef.current = setInterval(() => {
@@ -251,10 +253,19 @@ export default function App() {
     };
   }, []);
 
+  // Synchronize document body background with light (yellow) mode
+  useEffect(() => {
+    if (isLightMode) {
+      document.body.style.backgroundColor = "#fef08a"; // Beautiful bright yellow-200 base
+    } else {
+      document.body.style.backgroundColor = "#1a1a2e"; // Immersive default dark theme background
+    }
+  }, [isLightMode]);
+
   return (
     <div className={`min-h-screen transition-colors duration-300 flex flex-col font-sans selection:bg-vibrant-pink selection:text-white overflow-x-hidden relative ${
       isLightMode
-        ? "bg-gradient-to-br from-yellow-100 via-amber-100 to-yellow-200 text-slate-900"
+        ? "bg-gradient-to-br from-yellow-200 via-yellow-100 to-amber-200 text-slate-900"
         : "bg-gradient-to-br from-vibrant-bg via-vibrant-bg to-vibrant-card text-white"
     }`}>
       {/* Background Yellow Decoration Elements */}
